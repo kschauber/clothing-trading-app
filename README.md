@@ -34,6 +34,31 @@ To test it, open http://localhost:3000/health in your browser. You should see `{
 
 Press Ctrl+C in the terminal to stop the server.
 
+### Backend database setup
+
+The backend uses PostgreSQL.
+
+1. Get the database connection string from Stephen (or your own local/Supabase database).
+2. In the `backend` folder, copy the example env file:
+   ```bash
+   cp .env.example .env
+   ```
+3. Open `.env` and replace the placeholder with the real connection string:
+   ```
+   DATABASE_URL=postgresql://USER:PASSWORD@HOST:5432/DBNAME
+   ```
+4. Make sure the database has the tables from `[Stephen's schema file / link]`.
+5. Start the server with `npm start`.
+
+Never commit your `.env` file. It contains passwords.
+
+### Auth routes
+
+- `POST /auth/signup` with JSON `{ "email": "...", "password": "..." }`
+- `POST /auth/login` with the same JSON body
+
+Passwords are hashed with bcrypt before they are saved.
+
 ## Run the mobile app
 
 From the repo folder, run these one at a time:
