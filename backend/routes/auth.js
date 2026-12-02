@@ -12,7 +12,7 @@ router.post('/signup', async (req, res) => {
       return res.status(400).json({ error: 'Email and password are required' });
     }
 
-    const existing = await pool.query('SELECT id FROM users WHERE email = $1', [email]);
+    const existing = await pool.query('SELECT id FROM users WHERE user_email = $1', [email]);
     if (existing.rows.length > 0) {
       return res.status(409).json({ error: 'That email is already registered' });
     }
@@ -21,7 +21,7 @@ router.post('/signup', async (req, res) => {
     const passwordHash = await bcrypt.hash(password, 10);
 
     const result = await pool.query(
-      'INSERT INTO users (email, password_hash) VALUES ($1, $2) RETURNING id, email',
+      'INSERT INTO users (user_email, password_hash) VALUES ($1, $2) RETURNING id, user_email',
       [email, passwordHash]
     );
 
@@ -41,7 +41,7 @@ router.post('/login', async (req, res) => {
     }
 
     const result = await pool.query(
-      'SELECT id, email, password_hash FROM users WHERE email = $1',
+      'SELECT id, user_email, password_hash FROM users WHERE user_email = $1',
       [email]
     );
     const user = result.rows[0];
@@ -51,7 +51,7 @@ router.post('/login', async (req, res) => {
       return res.status(401).json({ error: 'Invalid email or password' });
     }
 
-    res.json({ id: user.id, email: user.email });
+    res.json({ id: user.id, email: user.user_email });
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: 'Something went wrong' });
